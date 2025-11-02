@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Kết của Tôi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #9b59b6 0%, #6c3483 25%, #4a235a 50%, #2d1b3d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-100vh) translateX(100px) scale(1.5);
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.3;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s ease infinite;
+            box-shadow: 0 0 30px rgba(155, 89, 182, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(155, 89, 182, 0.6);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 50px rgba(155, 89, 182, 0.8);
+            }
+        }
+
+        .profile-name {
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-bio {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Links Section */
+        .links-section {
+            display: grid;
+            gap: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .link-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .link-card:hover::before {
+            left: 100%;
+        }
+
+        .link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .link-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .link-title {
+            font-size: 1.5em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .link-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .link-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            background: rgba(155, 89, 182, 0.6);
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #8e44ad 0%, #5a2d7a 100%);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            color: #fff;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.5);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .action-btn.secondary:hover {
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <img src="https://photos.app.goo.gl/8fUcajDKTi1cfshF7" alt="Profile" class="profile-image" id="profileImage">
+            <h1 class="profile-name" id="profileName">Khoi Le </h1>
+            <p class="profile-bio" id="profileBio">All the apps and websites i have made</p>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-section" id="linksSection">
+            <!-- Links will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div id="modalActions"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // PHẦN 1: CẤU HÌNH THÔNG TIN CÁ NHÂN
+        // ========================================
+        const profileConfig = {
+            name: "Khoi Le",  // ← THAY TÊN CỦA BẠN VÀO ĐÂY
+            bio: "Developer & Designer | All the apps and websites i have made",  // ← THAY MÔ TẢ VỀ BẠN
+             // ← THAY URL ẢNH ĐẠI DIỆN CỦA BẠN (hoặc để link ảnh trên internet)
+        };
+
+        // ========================================
+        // PHẦN 2: CẤU HÌNH CÁC LINK (APPS VÀ WEBSITES)
+        // ========================================
+        // Đây là danh sách các ứng dụng và website của bạn
+        // Bạn có thể THÊM, SỬA, hoặc XÓA các mục trong danh sách này
+        
+        const links = [
+            // ============ MỤC 1: ỨNG DỤNG ============
+            {
+                id: 1,  // ← ID duy nhất, tăng dần: 1, 2, 3, 4...
+                type: "app",  // ← KHÔNG THAY ĐỔI - Để "app" nếu là ứng dụng
+                title: "Ứng dụng quản lý thời gian(demo)",  // ← THAY TÊN ỨNG DỤNG
+                description: "Ứng dụng quản lý công việc hiệu quả, giúp bạn tổ chức mọi thứ dễ dàng hơn",  // ← THAY MÔ TẢ NGẮN
+                icon: "📱",  // ← THAY EMOJI (có thể copy emoji từ web)
+                downloadLink: "https://www.mediafire.com/file/y9pv0pooepgv4oa/app.exe/file",  // ← THAY LINK TẢI ỨNG DỤNG (Google Drive, Dropbox, App Store, Play Store...)
+                details: "Ứng dụng  giúp bạn quản lý công việc, lịch trình và nhiệm vụ một cách dễ dàng. Tải ngay để trải nghiệm!"  // ← THAY MÔ TẢ CHI TIẾT
+            },
+
+            // ============ MỤC 2: WEBSITE ============
+            {
+                id: 2,  // ← ID tiếp theo
+                type: "website",  // ← KHÔNG THAY ĐỔI - Để "website" nếu là trang web
+                title: "Website pacman game",  // ← THAY TÊN WEBSITE
+                description: "Dự án game trên website ( demo) chỉ dành cho máy tính ",  // ← THAY MÔ TẢ NGẮN
+                icon: "🌐",  // ← THAY EMOJI
+                websiteLink: "https://kookioo1.github.io/Pacman.git.io/",  // ← THAY LINK WEBSITE
+                details: "Khám phá các dự án và công việc mà tôi đã thực hiện. Website được thiết kế chuyên nghiệp với nhiều tính năng tương tác."  // ← THAY MÔ TẢ CHI TIẾT
+            },
+
+            // ============ MỤC 3: ỨNG DỤNG ============
+            {
+                id: 3,
+                type: "app",
+                title: "bảo trì",  // ← THAY TÊN GAME/APP
+                description: "Trò chơi giải trí hấp dẫn với đồ họa đẹp mắt",  // ← THAY MÔ TẢ
+                icon: "🎮",  // ← THAY EMOJI
+                downloadLink: "https://example.com/download-game",  // ← THAY LINK TẢI
+                details: "bảo trì"  // ← THAY MÔ TẢ CHI TIẾT
+            },
+
+            // ============ MỤC 4: WEBSITE ============
+            {
+                id: 4,
+                type: "website",
+                title: "Blog Cá Nhân",  // ← THAY TÊN WEBSITE
+                description: "Chỉ giới thiệu bản thân",  // ← THAY MÔ TẢ
+                icon: "✍️",  // ← THAY EMOJI
+                websiteLink: "https://guns.lol/khoilee",  // ← THAY LINK WEBSITE
+                details: "Blog nơi tôi chia sẻ những bài viết về lập trình, thiết kế và cuộc sống. Ghé thăm để đọc những bài viết thú vị!"  // ← THAY MÔ TẢ CHI TIẾT
+            },
+            //=============MỤC 5: WEBSITE==============
+            {
+                 id: 5,
+                 type: "website",  // hoặc "website"
+                 title: "Web ôn tuyển sinh lớp 10",
+                 description: "Làm chơi để học lúc tuyển sinh, lúc public thì ngt vô sập web :))",
+                 icon: "🚀",
+                 websiteLink: "https://kookioo1.github.io/Ontapvao10.github.io",  
+                details: "demo thôi"
+            },
+            //=========================Mục 6: Website=========================
+           
+
+
+            // ============ MUỐN THÊM MỤC MỚI? ============
+            // Copy đoạn code từ { đến } của một mục bất kỳ ở trên
+            // Paste xuống dưới đây và thêm dấu PHẨY (,) vào cuối mục trước đó
+            // Ví dụ:
+            // ,
+            // {
+            //     id: 5,
+            //     type: "app",  // hoặc "website"
+            //     title: "Tên mới",
+            //     description: "Mô tả mới",
+            //     icon: "🚀",
+            //     downloadLink: "https://link-tai-xuong.com",  // nếu là app
+            //     // hoặc websiteLink: "https://website.com",  // nếu là website
+            //     details: "Mô tả chi tiết mới"
+            // }
+        ];
+
+        // Load profile
+        function loadProfile() {
+            document.getElementById('profileName').textContent = profileConfig.name;
+            document.getElementById('profileBio').textContent = profileConfig.bio;
+            document.getElementById('profileImage').src = profileConfig.image;
+        }
+
+        // Load links
+        function loadLinks() {
+            const linksSection = document.getElementById('linksSection');
+            linksSection.innerHTML = '';
+
+            links.forEach((link, index) => {
+                const card = document.createElement('div');
+                card.className = 'link-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => openModal(link);
+
+                card.innerHTML = `
+                    <div class="link-header">
+                        <div class="link-icon">${link.icon}</div>
+                        <div class="link-title">${link.title}</div>
+                    </div>
+                    <div class="link-description">${link.description}</div>
+                    <span class="link-badge">${link.type === 'app' ? '📲 Ứng dụng' : '🌐 Website'}</span>
+                `;
+
+                linksSection.appendChild(card);
+            });
+        }
+
+        // Open modal
+        function openModal(link) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalActions = document.getElementById('modalActions');
+
+            modalTitle.textContent = link.title;
+            modalBody.textContent = link.details;
+
+            if (link.type === 'app') {
+                modalActions.innerHTML = `
+                    <a href="${link.downloadLink}" target="_blank" class="action-btn">
+                        📥 Tải xuống ứng dụng
+                    </a>
+                `;
+            } else {
+                modalActions.innerHTML = `
+                    <a href="${link.websiteLink}" target="_blank" class="action-btn secondary">
+                        🔗 Truy cập website
+                    </a>
+                `;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Create particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 3 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particles.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        loadProfile();
+        loadLinks();
+        createParticles();
+    </script>
+</body>
+</html>
